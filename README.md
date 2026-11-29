@@ -8,7 +8,7 @@ App nativa Android en Kotlin para **Vinilos**, una tienda de discos de vinilo. P
 |---|---|---|
 | Sprint 1 (19 oct a 1 nov) | HU01 Consultar el catálogo de álbumes · HU02 Consultar el detalle de un álbum | Implementado |
 | Sprint 2 (2 a 15 nov) | HU03 Consultar el listado de artistas · HU04 Consultar el detalle de un artista · HU05 Consultar el listado de coleccionistas | Implementado |
-| Sprint 3 (16 a 29 nov) | HU06, HU07 y HU08: coleccionista, crear álbum y asociar tracks | Pendiente |
+| Sprint 3 (16 a 29 nov) | HU06 Consultar el detalle de un coleccionista · HU07 Crear un álbum · HU08 Asociar tracks con un álbum | Implementado |
 
 ## Requisitos
 
@@ -133,6 +133,8 @@ La documentación del proyecto está en la [wiki](https://github.com/manuel-jose
 - [Estrategia de pruebas](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Estrategia-pruebas-Sprint-1) e [inventario de pruebas](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Inventario-pruebas-Sprint-1)
 - [Retrospectiva del Sprint 1](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Retrospectiva-Sprint-1)
 - [Página del Sprint 2](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Sprint-2): [diseño arquitectónico](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Diseno-arquitectonico-Sprint-2), [estrategia de pruebas](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Estrategia-pruebas-Sprint-2), [inventario de pruebas](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Inventario-pruebas-Sprint-2), [micro-optimizaciones](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Micro-optimizaciones-Sprint-2), [corrutinas y memoria](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Corrutinas-y-memoria-Sprint-2) y [análisis de desempeño](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Analisis-desempeno-Sprint-2)
+
+- [Página del Sprint 3](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Sprint-3): [diseño arquitectónico](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Diseno-arquitectonico-Sprint-3), [estrategia de pruebas](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Estrategia-pruebas-Sprint-3), [inventario de pruebas](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Inventario-pruebas-Sprint-3), [revisión de accesibilidad](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Accesibilidad-Sprint-3), [micro-optimizaciones](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Micro-optimizaciones-Sprint-3), [análisis de desempeño](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Analisis-desempeno-Sprint-3) y [retrospectiva](https://github.com/manuel-jose-marin/vinilos-mobile/wiki/Retrospectiva-Sprint-3)
 
 Los archivos de la wiki viven en `docs/wiki` y se publican solos al fusionar en `develop`; no se edita la wiki directamente en GitHub.
 
