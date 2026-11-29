@@ -54,6 +54,12 @@ class ArtistDetailFragment : Fragment() {
         requireArguments().getString(ARG_ARTIST_NAME)?.let { binding.toolbarArtistDetail.title = it }
         binding.toolbarArtistDetail.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.btnArtistRetry.setOnClickListener { viewModel.loadArtist() }
+        markAsHeadings(
+            binding.tvArtistDescriptionHeader,
+            binding.tvArtistAlbumsHeader,
+            binding.tvArtistPrizesHeader,
+            binding.tvArtistMembersHeader
+        )
 
         viewModel.state.observe(viewLifecycleOwner) { state ->
             binding.progressArtistDetail.isVisible = state is ArtistDetailState.Loading
@@ -78,9 +84,9 @@ class ArtistDetailFragment : Fragment() {
 
         Glide.with(binding.ivArtistImage)
             .load(artist.image.ifBlank { null })
-            .placeholder(R.drawable.ic_nav_artists)
-            .error(R.drawable.ic_nav_artists)
-            .fallback(R.drawable.ic_nav_artists)
+            .placeholder(R.drawable.ic_artist_placeholder)
+            .error(R.drawable.ic_artist_placeholder)
+            .fallback(R.drawable.ic_artist_placeholder)
             .into(binding.ivArtistImage)
 
         binding.tvArtistDescription.text = artist.description
@@ -147,9 +153,9 @@ class ArtistDetailFragment : Fragment() {
             item.tvMemberName.text = member.name
             Glide.with(item.ivMemberImage)
                 .load(member.image.ifBlank { null })
-                .placeholder(R.drawable.ic_album_placeholder)
-                .error(R.drawable.ic_album_placeholder)
-                .fallback(R.drawable.ic_album_placeholder)
+                .placeholder(R.drawable.ic_artist_placeholder)
+                .error(R.drawable.ic_artist_placeholder)
+                .fallback(R.drawable.ic_artist_placeholder)
                 .into(item.ivMemberImage)
         }
     }

@@ -4,6 +4,8 @@ import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import co.edu.uniandes.vinilos.fakes.FakeCollectorService
 import co.edu.uniandes.vinilos.models.Album
 import co.edu.uniandes.vinilos.models.Comment
+import co.edu.uniandes.vinilos.models.NewAlbum
+import co.edu.uniandes.vinilos.models.NewTrack
 import co.edu.uniandes.vinilos.models.Track
 import co.edu.uniandes.vinilos.network.AlbumService
 import co.edu.uniandes.vinilos.repositories.AlbumRepository
@@ -47,6 +49,10 @@ class AlbumDetailViewModelTest {
             requestedIds += id
             return result(id)
         }
+
+        override suspend fun createAlbum(album: NewAlbum): Album = error("No se usa en el detalle")
+
+        override suspend fun addTrack(albumId: Int, track: NewTrack): Track = error("No se usa en el detalle")
     }
 
     private fun album(id: Int, tracks: List<Track> = emptyList(), comments: List<Comment> = emptyList()) =
@@ -128,5 +134,36 @@ class AlbumDetailViewModelTest {
         advanceUntilIdle()
 
         assertEquals(100, (vm.state.value as AlbumDetailState.Content).album.id)
+    }
+
+    @Test
+    fun onTrackAdded_appendsTheTrackWithoutRequestingTheAlbumAgain() = runTest(dispatcher) {
+        val existing = Track(1, "Decisiones", "5:05")
+        val added = Track(2, "Plástico", "6:52")
+        val service = FakeAlbumService { album(it, listOf(existing)) }
+        val vm = viewModel(100, service)
+        advanceUntilIdle()
+
+        vm.onTrackAdded(added)
+        advanceUntilIdle()
+
+        assertEquals(listOf(existing, added), (vm.state.value as AlbumDetailState.Content).album.tracks)
+        assertEquals(listOf(100), service.requestedIds)
+    }
+
+    @Test
+    fun onTrackAdded_whenTheAlbumIsNotOnScreen_loadsItAgain() = runTest(dispatcher) {
+        val added = Track(2, "Plástico", "6:52")
+        val service = FakeAlbumService { throw VolleyError("sin conexión") }
+        val vm = viewModel(100, service)
+        advanceUntilIdle()
+        assertEquals(AlbumDetailState.Error, vm.state.value)
+
+        service.result = { album(it, listOf(added)) }
+        vm.onTrackAdded(added)
+        advanceUntilIdle()
+
+        assertEquals(listOf(added), (vm.state.value as AlbumDetailState.Content).album.tracks)
+        assertEquals(listOf(100, 100), service.requestedIds)
     }
 }

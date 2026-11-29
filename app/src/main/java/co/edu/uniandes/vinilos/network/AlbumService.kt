@@ -1,6 +1,8 @@
 package co.edu.uniandes.vinilos.network
 
 import co.edu.uniandes.vinilos.models.Album
+import co.edu.uniandes.vinilos.models.NewAlbum
+import co.edu.uniandes.vinilos.models.NewTrack
 import co.edu.uniandes.vinilos.models.Track
 import org.json.JSONArray
 import org.json.JSONObject
@@ -12,6 +14,12 @@ interface AlbumService {
 
     /** `GET /albums/{id}`: un álbum con sus artistas, tracks y comentarios. */
     suspend fun getAlbum(id: Int): Album
+
+    /** `POST /albums`: crea un nuevo álbum en BackVynils (HU07). */
+    suspend fun createAlbum(album: NewAlbum): Album
+
+    /** `POST /albums/{id}/tracks`: asocia un nuevo track a un álbum existente (HU08). */
+    suspend fun addTrack(albumId: Int, track: NewTrack): Track
 }
 
 class NetworkAlbumService(private val network: NetworkServiceAdapter) : AlbumService {
@@ -21,6 +29,12 @@ class NetworkAlbumService(private val network: NetworkServiceAdapter) : AlbumSer
 
     override suspend fun getAlbum(id: Int): Album =
         parseOffMainThread(network.getObject("albums/$id")) { parseAlbum(it) }
+
+    override suspend fun createAlbum(album: NewAlbum): Album =
+        parseOffMainThread(network.post("albums", album.toJson())) { parseAlbum(it) }
+
+    override suspend fun addTrack(albumId: Int, track: NewTrack): Track =
+        parseOffMainThread(network.post("albums/$albumId/tracks", track.toJson())) { parseTrack(it) }
 
     companion object {
         fun parseAlbums(json: JSONArray): List<Album> = json.mapObjects { parseAlbum(it) }
@@ -38,7 +52,7 @@ class NetworkAlbumService(private val network: NetworkServiceAdapter) : AlbumSer
             comments = json.optJSONArray("comments").mapObjects { JsonParsing.parseComment(it) }
         )
 
-        private fun parseTrack(json: JSONObject) = Track(
+        fun parseTrack(json: JSONObject) = Track(
             id = json.getInt("id"),
             name = json.getString("name"),
             duration = json.optString("duration")
