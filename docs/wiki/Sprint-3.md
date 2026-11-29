@@ -72,9 +72,9 @@ Los puntos tampoco miden todo el esfuerzo. De los 35 issues del milestone, 17 no
 [Estrategia de pruebas del Sprint 3](Estrategia-pruebas-Sprint-3): objetivos, técnicas, pruebas por criterio de HU06, HU07 y HU08, datos de prueba, cronograma y riesgos.
 
 ## Artefactos de prueba
-- Inventario de pruebas: _pendiente_
-- Scripts / casos de prueba en Espresso: _pendiente_
-- Reportes de defectos: _pendiente_
+- [[Inventario de pruebas del Sprint 3|Inventario-pruebas-Sprint-3]]: 33 casos de HU06, HU07 y HU08, la prueba que respalda cada uno y los resultados
+- Casos en Espresso: `CollectorDetailTest`, `AlbumCreateTest`, `AddTrackTest`, `AccessibilityTest` y `AccessibilityFixesTest`, en `app/src/androidTest/`
+- [[Reporte de defectos|Inventario-pruebas-Sprint-3#defectos-del-sprint-3]]: #169 a #174 y #181, todos corregidos
 
 ## Micro-optimizaciones y buenas prácticas
 - [[Micro-optimizaciones del Sprint 3|Micro-optimizaciones-Sprint-3]]: optimizaciones de HU06, HU07 y HU08 y pasada de Android Lint
@@ -90,7 +90,8 @@ Los puntos tampoco miden todo el esfuerzo. De los 35 issues del milestone, 17 no
 [Revisión de accesibilidad del Sprint 3](Accesibilidad-Sprint-3): método, resultado por regla del diseño, los 6 defectos corregidos (#169 a #174) y lo que falta revisar a mano con TalkBack.
 
 ## APK y release
-_Pendiente._
+- Release v3.0.0 sobre `main` con HU01 a HU08 ([PR #186](https://github.com/manuel-jose-marin/vinilos-mobile/pull/186)).
+- APK: `apk/vinilos-mobile-v3.0.0.apk`, conectado a `https://backvynils-grupo5.onrender.com/`, `minSdk 21` (Android 5.0) y `targetSdk 35`.
 
 ## Retrospectiva
 - [[Retrospectiva del Sprint 3|Retrospectiva-Sprint-3]]: velocidad del Sprint 3 (burndown), estimación frente a ejecución, comportamiento del equipo, seguimiento de las acciones del Sprint 2 y lecciones del proyecto
